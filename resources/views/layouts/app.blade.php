@@ -82,7 +82,7 @@
                 </p>
 
                 {{-- Dashboard --}}
-                <a href="{{ url('/dashboard') }}"
+                <a href="{{ url('/dashboard') }}" wire:navigate
                     class="flex items-center gap-3 rounded-xl bg-indigo-600 px-4 py-3 font-medium text-white shadow-lg shadow-indigo-200/60 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor" class="h-5 w-5 shrink-0">
@@ -148,19 +148,19 @@
                             class="block rounded-lg px-3 py-2 text-sm text-slate-500 transition  hover:bg-white hover:text-indigo-600">
                             All Products
                         </a>
-                        <a href="{{ route('admin.products.create') }}"
+                        {{-- <a href="{{ route('admin.products.create') }}"
                             class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-500 transition  hover:bg-white hover:text-indigo-600">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.8" stroke="currentColor" class="h-4 w-4">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                             </svg>
                             Add Product
-                        </a>
+                        </a> --}}
                     </div>
                 </div>
 
                 {{-- Categories --}}
-                <a href="{{ route('admin.category.index') }}"
+                <a href="{{ route('admin.category.index') }}" wire:navigate
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-white hover:text-indigo-600">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor" class="h-5 w-5">
@@ -171,7 +171,7 @@
                 </a>
 
                 {{-- Brands --}}
-                <a href="{{ route('admin.brand.index') }}"
+                <a href="{{ route('admin.brand.index') }}" wire:navigate
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-white hover:text-indigo-600">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor" class="h-5 w-5">
@@ -214,7 +214,7 @@
                     <div x-show="open" x-transition x-cloak class="ml-5 space-y-1 border-l-2 border-slate-200 pl-3">
 
                         {{-- Roles --}}
-                        <a href="{{ route('admin.roles.index') }}"
+                        <a href="{{ route('admin.roles.index') }}" wire:navigate
                             class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-white hover:text-indigo-600">
 
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -227,7 +227,7 @@
                         </a>
 
                         {{-- Permissions --}}
-                        <a href="{{ route('admin.permissions.index') }}"
+                        <a href="{{ route('admin.permissions.index') }}" wire:navigate
                             class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-white hover:text-indigo-600">
 
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -240,7 +240,7 @@
                         </a>
 
                         {{-- Users --}}
-                        <a href="{{ route('admin.users.index') }}"
+                        <a href="{{ route('admin.users.index') }}" wire:navigate
                             class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-white hover:text-indigo-600">
 
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -253,7 +253,7 @@
                         </a>
 
                         {{-- Audience Types --}}
-                        <a href="{{ route('admin.types.index') }}"
+                        <a href="{{ route('admin.types.index') }}" wire:navigate
                             class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-white hover:text-indigo-600">
 
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -347,31 +347,31 @@
 
 
                 {{-- Banners --}}
-                <a href="{{ route('admin.advertisement.index') }}"
+                <a href="{{ route('admin.advertisement.index') }}" wire:navigate
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-white hover:text-indigo-600">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor" class="h-5 w-5">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M3 5.25h18v13.5H3V5.25Zm0 9 5-5 4 4 3-3 6 6" />
                     </svg>
-                    advertisement Banners
+                    Advertisement Banners
                 </a>
 
 
                 {{-- sliders --}}
-                <a href="{{ route('admin.sliders.index') }}"
+                <a href="{{ route('admin.sliders.index') }}" wire:navigate
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-white hover:text-indigo-600">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor" class="h-5 w-5">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M3 5.25h18v13.5H3V5.25Zm0 9 5-5 4 4 3-3 6 6" />
                     </svg>
-                    slider
+                    Slider
                 </a>
 
 
                 {{-- Blogs --}}
-                <a href="{{ route('super-admin.blogs.create') }}"
+                <a href="{{ route('super-admin.blogs.create') }}" wire:navigate
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-white hover:text-indigo-600">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor" class="h-5 w-5">

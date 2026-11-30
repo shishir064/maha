@@ -1,3 +1,4 @@
+
 import './bootstrap';
 
 import Swal from 'sweetalert2';
@@ -13,7 +14,14 @@ function initializeSwipers() {
     document.querySelectorAll('.swiper-container').forEach((container) => {
         const swiperElement = container.querySelector('.swiper');
 
-        if (!swiperElement || swiperElement.swiper) {
+        if (!swiperElement) {
+            return;
+        }
+
+        // If Swiper already exists, update its layout
+        if (swiperElement.swiper && !swiperElement.swiper.destroyed) {
+            swiperElement.swiper.update();
+            swiperElement.swiper.navigation.update();
             return;
         }
 
@@ -22,11 +30,14 @@ function initializeSwipers() {
 
         new Swiper(swiperElement, {
             modules: [Navigation, Autoplay],
-            slidesPerView: 2,
+
+            slidesPerView: 1,
             spaceBetween: 16,
             speed: 600,
             loop: false,
             watchOverflow: true,
+            observer: true,
+            observeParents: true,
 
             navigation: {
                 nextEl: nextButton,
@@ -40,20 +51,39 @@ function initializeSwipers() {
             },
 
             breakpoints: {
-                480: { slidesPerView: 3, spaceBetween: 20 },
-                640: { slidesPerView: 3, spaceBetween: 24 },
-                1024: { slidesPerView: 4, spaceBetween: 28 },
-                1280: { slidesPerView: 5, spaceBetween: 30 },
+                480: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                640: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                },
+                1024: {
+                    slidesPerView: 4,
+                    spaceBetween: 28,
+                },
+                1280: {
+                    slidesPerView: 5,
+                    spaceBetween: 30,
+                },
             },
         });
     });
 }
 
+// Normal page load
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeSwipers);
 } else {
     initializeSwipers();
 }
 
+// Livewire wire:navigate navigation
+document.addEventListener('livewire:navigated', () => {
+    requestAnimationFrame(() => {
+        initializeSwipers();
+    });
+});
 
-window.Swal = Swal; 
+window.Swal = Swal;

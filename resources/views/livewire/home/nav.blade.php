@@ -1,9 +1,9 @@
 
-<nav class="relative z-40 hidden border-y border-cyan-400 bg-[#06B6D4] md:block">
+<nav class="relative z-40  py-1.5 hidden border-y border-cyan-400 bg-[#06B6D4] md:block">
     <div class="flex w-full items-center justify-between px-4 sm:px-10">
 
         {{-- Left Side: Navigation Links --}}
-        <div class="flex items-center gap-5 text-sm font-semibold text-white">
+        <div class="flex items-center gap-8 text-sm font-semibold text-white">
 
             {{-- Home --}}
             <a href="/"
@@ -71,6 +71,7 @@
             </div>
             {{-- All Products --}}
             <a href="{{ route('products') }}"
+               wire:navigate
                class="shrink-0 py-3 transition-colors duration-200 hover:text-cyan-100">
                 All Products
             </a>
@@ -140,12 +141,14 @@
 
             {{-- Blogs --}}
             <a href="#"
+               wire:navigate
                class="shrink-0 py-3 transition-colors duration-200 hover:text-cyan-100">
                 Blogs
             </a>
 
             {{-- Contact --}}
             <a href="{{ route('contact') }}"
+               wire:navigate
                class="shrink-0 py-3 transition-colors duration-200 hover:text-cyan-100">
                 Contact Us
             </a>
@@ -153,7 +156,8 @@
         </div>
 
         {{-- Right Side: Shop Now --}}
-        <a href="#"
+        <a href="{{ route('products') }}"
+           wire:navigate
            class="ml-4 shrink-0 rounded-md bg-white px-4 py-1.5 text-xs font-bold text-cyan-700 transition hover:bg-cyan-50">
             Shop Now
         </a>
