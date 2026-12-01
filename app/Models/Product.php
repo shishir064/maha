@@ -10,6 +10,13 @@ class Product extends Model
 {
     protected $guarded = ['id'];
 
+    protected function casts(): array
+{
+    return [
+        'hide_price' => 'boolean',
+    ];
+}
+
     // Automatically generate a slug when creating a product
     protected static function booted(): void
     {

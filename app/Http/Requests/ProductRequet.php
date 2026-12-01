@@ -90,6 +90,11 @@ class ProductRequet extends FormRequest
                 'decimal:0,2',
             ],
 
+            'hide_price' => [
+                'nullable',
+                'boolean',
+            ],
+
             // Inventory & Shipping
             'stock' => [
                 'required',
@@ -106,22 +111,20 @@ class ProductRequet extends FormRequest
 
             // Multiple Product Images
             'images' => [
-                'required',
+                $this->isMethod('post') ? 'required' : 'nullable',
                 'array',
                 'min:1',
                 'max:10',
             ],
 
             'images.*' => [
-                'required',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:2048',
             ],
 
-            // Primary Image Selection
             'primary_image_index' => [
-                'required',
+                $this->isMethod('post') ? 'required' : 'nullable',
                 'integer',
                 'min:0',
             ],

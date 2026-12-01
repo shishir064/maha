@@ -1,13 +1,11 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Requests\ProductRequest;
 use App\Http\Requests\ProductRequet;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Types;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -27,20 +25,21 @@ class ProductController extends Controller
 
 
 
+
 public function store(ProductRequet $request)
 {
     $validated = $request->validated();
 
-    // Get audience type IDs
+    // Get audience types
     $typeIds = $validated['types_of_audiance'];
-    unset($validated['types_of_audiance']);
 
-    // Get uploaded images and primary image index
+    // Get uploaded images
     $images = $request->file('images');
     $primaryIndex = (int) $validated['primary_image_index'];
 
-    // Remove fields that are not product table columns
+    // Remove fields that don't belong to products table
     unset(
+        $validated['types_of_audiance'],
         $validated['images'],
         $validated['primary_image_index']
     );
@@ -48,13 +47,13 @@ public function store(ProductRequet $request)
     // Generate slug
     $validated['slug'] = Str::slug($validated['name']);
 
-    // Create product
+    // Save product
     $product = Product::create($validated);
 
     // Save audience types
     $product->types()->sync($typeIds);
 
-    // Save product images
+    // Save multiple images
     foreach ($images as $index => $image) {
 
         $path = $image->store('product-image', 'public');
@@ -72,6 +71,7 @@ public function store(ProductRequet $request)
 }
 
 
+
 public function edit($id){
     $product=Product::find($id);
     $brands = Brand::all();
@@ -82,41 +82,64 @@ public function edit($id){
 }
 
 
+
 public function update(ProductRequet $request, $id)
 {
-    $validated = $request->validated();
-
     $product = Product::findOrFail($id);
 
+    $validated = $request->validated();
+
+    // Get audience types
+    $typeIds = $validated['types_of_audiance'];
+
+    // Remove non-product fields
+    unset(
+        $validated['types_of_audiance'],
+        $validated['images'],
+        $validated['primary_image_index']
+    );
+
+    // Generate slug
     $validated['slug'] = Str::slug($validated['name']);
 
-    // Handle image upload
-    if ($request->hasFile('image')) {
-        $path = $request->file('image')->store(
-            'product-images',
-            'public'
-        );
-
-        // Delete old image
-        if ($product->image) {
-            Storage::disk('public')->delete($product->image);
-        }
-
-        $validated['image'] = $path??$product->image;
-    }
-
-    // Update product fields
+    // Update product information
     $product->update($validated);
 
-    // Update multiple audience types
-    $product->types()->sync(
-        $validated['types_of_audiance'] ?? []
-    );
+    // Update audience types
+    $product->types()->sync($typeIds);
+
+    // Handle new images
+    if ($request->hasFile('images')) {
+
+        $images = $request->file('images');
+        $primaryIndex = (int) $request->input('primary_image_index');
+
+        // Delete old image files
+        foreach ($product->images as $oldImage) {
+            Storage::disk('public')->delete($oldImage->image);
+        }
+
+        // Delete old image records
+        $product->images()->delete();
+
+        // Store new images
+        foreach ($images as $index => $image) {
+
+            $path = $image->store('product-image', 'public');
+
+            $product->images()->create([
+                'image' => $path,
+                'is_primary' => $index === $primaryIndex,
+                'sort_order' => $index,
+            ]);
+        }
+    }
 
     return redirect()
         ->route('admin.products.index')
         ->with('success', 'Product updated successfully.');
 }
+
 
 public function delete($id){
     $product = Product::findOrFail($id);

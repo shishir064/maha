@@ -5,7 +5,6 @@
         {{-- Header --}}
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-                <p class="text-sm text-slate-500">Catalog / Products</p>
                 <h1 class="mt-1 text-2xl font-bold text-slate-800">
                     Products
                 </h1>
@@ -112,7 +111,14 @@
 
                                 {{-- Selling Price --}}
                                 <td class="break-words px-1.5 py-3 font-semibold text-slate-800">
-                                    {{ number_format($product->price, 2) }}
+                                    @if ($product->hide_price)
+                                        <span class="text-slate-400 line-through decoration-2">
+                                            {{ number_format($product->price, 2) }}
+                                        </span>
+                                    @else
+                                        {{ number_format($product->price, 2) }}
+                                        <span class="text-[10px] text-slate-400"></span>
+                                    @endif
                                 </td>
 
                                 {{-- Discount --}}

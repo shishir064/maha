@@ -95,13 +95,13 @@
 
                     <div>
                         <label for="brand_id" class="mb-1.5 block text-sm font-medium text-slate-700">
-                            brand <span class="text-red-500">*</span>
+                            Brand <span class="text-red-500">*</span>
                         </label>
 
                         <select name="brand_id" id="brand_id" required
                             class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none @error('brand_id') border-red-500 @enderror">
 
-                            <option value="">Select brand</option>
+                            <option value="">Select Brand</option>
 
                             @foreach ($brands as $brand)
                                 <option value="{{ $brand->id }}" @selected(old('brand_id') == $brand->id)>
@@ -117,30 +117,29 @@
                     </div>
 
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">
-                            type of audiance <span class="text-red-500">*</span>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">
+                            Type of Audience <span class="text-red-500">*</span>
                         </label>
 
-                        <select name="types_of_audiance[]" multiple required
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none">
+                        <div class="space-y-2 rounded-lg border border-slate-300 bg-white p-3">
                             @foreach ($types as $type)
-                                <option value="{{ $type->id }}" @selected(in_array($type->id, old('types_of_audiance', [])))>
+                                <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                                    <input type="checkbox" name="types_of_audiance[]" value="{{ $type->id }}"
+                                        @checked(in_array($type->id, old('types_of_audiance', [])))
+                                        class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+
                                     {{ $type->name }}
-                                </option>
+                                </label>
                             @endforeach
-                        </select>
+                        </div>
 
-                        @error('type_of_audiance')
+                        @error('types_of_audiance')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
 
-                        @error('type_of_audiance.*')
+                        @error('types_of_audiance.*')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
-
-                        <p class="mt-1 text-xs text-slate-500">
-                            Hold Ctrl on Windows to select multiple departments.
-                        </p>
                     </div>
                     <div>
                         <label class="mb-1.5 block text-sm font-medium text-slate-700">
@@ -208,6 +207,17 @@
                         @error('discount')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="hidden" name="hide_price" value="0">
+
+                        <input type="checkbox" name="hide_price" value="1" id="hide_price"
+                            @checked(old('hide_price', $product->hide_price ?? false)) class="h-4 w-4 rounded border-gray-300 text-teal-600">
+
+                        <label for="hide_price" class="text-sm font-medium text-gray-700">
+                            Hide Product Price
+                        </label>
                     </div>
 
                 </div>
@@ -307,120 +317,118 @@
             </div>
 
             <script>
-                
-let selectedFiles = [];
-let primaryFile = null;
+                let selectedFiles = [];
+                let primaryFile = null;
 
-function previewImages(event) {
-    const newFiles = Array.from(event.target.files);
+                function previewImages(event) {
+                    const newFiles = Array.from(event.target.files);
 
-    newFiles.forEach(file => {
-        if (!file.type.startsWith('image/')) {
-            alert('Please select valid image files.');
-            return;
-        }
+                    newFiles.forEach(file => {
+                        if (!file.type.startsWith('image/')) {
+                            alert('Please select valid image files.');
+                            return;
+                        }
 
-        selectedFiles.push(file);
-    });
+                        selectedFiles.push(file);
+                    });
 
-    // First uploaded image becomes primary by default
-    if (!primaryFile && selectedFiles.length > 0) {
-        primaryFile = selectedFiles[0];
-    }
+                    // First uploaded image becomes primary by default
+                    if (!primaryFile && selectedFiles.length > 0) {
+                        primaryFile = selectedFiles[0];
+                    }
 
-    updateImagePreview();
-}
+                    updateImagePreview();
+                }
 
-function updateImagePreview() {
-    const container = document.getElementById('preview-container');
-    const previews = document.getElementById('image-previews');
-    const input = document.getElementById('images');
-    const primaryInput = document.getElementById('primary_image_index');
+                function updateImagePreview() {
+                    const container = document.getElementById('preview-container');
+                    const previews = document.getElementById('image-previews');
+                    const input = document.getElementById('images');
+                    const primaryInput = document.getElementById('primary_image_index');
 
-    previews.innerHTML = '';
+                    previews.innerHTML = '';
 
-    const dataTransfer = new DataTransfer();
+                    const dataTransfer = new DataTransfer();
 
-    selectedFiles.forEach((file, index) => {
-        dataTransfer.items.add(file);
+                    selectedFiles.forEach((file, index) => {
+                        dataTransfer.items.add(file);
 
-        const div = document.createElement('div');
-        div.className = 'relative rounded-xl border p-2 ' +
-            (file === primaryFile
-                ? 'border-teal-500 bg-teal-50'
-                : 'border-slate-200 bg-white');
+                        const div = document.createElement('div');
+                        div.className = 'relative rounded-xl border p-2 ' +
+                            (file === primaryFile ?
+                                'border-teal-500 bg-teal-50' :
+                                'border-slate-200 bg-white');
 
-        const img = document.createElement('img');
-        img.className = 'h-32 w-32 rounded-lg object-contain bg-slate-50 p-1';
+                        const img = document.createElement('img');
+                        img.className = 'h-32 w-32 rounded-lg object-contain bg-slate-50 p-1';
 
-        const reader = new FileReader();
+                        const reader = new FileReader();
 
-        reader.onload = function(e) {
-            img.src = e.target.result;
-        };
+                        reader.onload = function(e) {
+                            img.src = e.target.result;
+                        };
 
-        reader.readAsDataURL(file);
+                        reader.readAsDataURL(file);
 
-        // Primary badge
-        if (file === primaryFile) {
-            const badge = document.createElement('span');
-            badge.textContent = 'Primary';
-            badge.className =
-                'absolute left-3 top-3 rounded-md bg-teal-600 px-2 py-1 text-xs font-semibold text-white';
+                        // Primary badge
+                        if (file === primaryFile) {
+                            const badge = document.createElement('span');
+                            badge.textContent = 'Primary';
+                            badge.className =
+                                'absolute left-3 top-3 rounded-md bg-teal-600 px-2 py-1 text-xs font-semibold text-white';
 
-            div.appendChild(badge);
-        }
+                            div.appendChild(badge);
+                        }
 
-        // Set Primary button
-        const primaryButton = document.createElement('button');
-        primaryButton.type = 'button';
-        primaryButton.textContent =
-            file === primaryFile ? 'Primary Image' : 'Set as Primary';
+                        // Set Primary button
+                        const primaryButton = document.createElement('button');
+                        primaryButton.type = 'button';
+                        primaryButton.textContent =
+                            file === primaryFile ? 'Primary Image' : 'Set as Primary';
 
-        primaryButton.className =
-            'mt-2 w-full rounded-lg px-2 py-2 text-xs font-semibold ' +
-            (file === primaryFile
-                ? 'bg-teal-600 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-teal-100');
+                        primaryButton.className =
+                            'mt-2 w-full rounded-lg px-2 py-2 text-xs font-semibold ' +
+                            (file === primaryFile ?
+                                'bg-teal-600 text-white' :
+                                'bg-slate-100 text-slate-700 hover:bg-teal-100');
 
-        primaryButton.onclick = function() {
-            primaryFile = file;
-            updateImagePreview();
-        };
+                        primaryButton.onclick = function() {
+                            primaryFile = file;
+                            updateImagePreview();
+                        };
 
-        // Remove button
-        const removeButton = document.createElement('button');
-        removeButton.type = 'button';
-        removeButton.innerHTML = '&times;';
-        removeButton.className =
-            'absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-red-500 text-white shadow hover:bg-red-600';
+                        // Remove button
+                        const removeButton = document.createElement('button');
+                        removeButton.type = 'button';
+                        removeButton.innerHTML = '&times;';
+                        removeButton.className =
+                            'absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-red-500 text-white shadow hover:bg-red-600';
 
-        removeButton.onclick = function() {
-            selectedFiles = selectedFiles.filter(f => f !== file);
+                        removeButton.onclick = function() {
+                            selectedFiles = selectedFiles.filter(f => f !== file);
 
-            if (primaryFile === file) {
-                primaryFile = selectedFiles[0] || null;
-            }
+                            if (primaryFile === file) {
+                                primaryFile = selectedFiles[0] || null;
+                            }
 
-            updateImagePreview();
-        };
+                            updateImagePreview();
+                        };
 
-        div.appendChild(img);
-        div.appendChild(primaryButton);
-        div.appendChild(removeButton);
+                        div.appendChild(img);
+                        div.appendChild(primaryButton);
+                        div.appendChild(removeButton);
 
-        previews.appendChild(div);
-    });
+                        previews.appendChild(div);
+                    });
 
-    // Update actual file input
-    input.files = dataTransfer.files;
+                    // Update actual file input
+                    input.files = dataTransfer.files;
 
-    // Send selected primary image index to Laravel
-    primaryInput.value = selectedFiles.indexOf(primaryFile);
+                    // Send selected primary image index to Laravel
+                    primaryInput.value = selectedFiles.indexOf(primaryFile);
 
-    container.classList.toggle('hidden', selectedFiles.length === 0);
-}
-
+                    container.classList.toggle('hidden', selectedFiles.length === 0);
+                }
             </script>
 
 

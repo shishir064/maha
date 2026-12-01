@@ -136,22 +136,31 @@
                     <div class="flex flex-wrap items-center gap-3">
 
                         <span class="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                            रु. {{ number_format($finalPrice, 2) }}
+                            {{-- रु. {{ number_format($finalPrice, 2) }} --}}
+                            @if (!$product->hide_price)
+                                <p class="text-xl font-bold text-teal-600">
+                                    Rs. {{ number_format($product->final_price) }}
+                                </p>
+                                @if ($discount > 0)
+                                    <span class="text-lg text-slate-400 line-through">
+                                        रु. {{ number_format($price, 2) }}
+                                    </span>
+                                @endif
+                                @if ($discount > 0)
+                                    <p class="mt-2 text-sm font-medium text-green-600">
+                                        You save रु. {{ number_format($price - $finalPrice, 2) }}
+                                    </p>
+                                @endif
+                            @else
+                                <p class="font-semibold text-orange-600">
+                                    Contact for Price
+                                </p>
+                            @endif
                         </span>
 
-                        @if ($discount > 0)
-                            <span class="text-lg text-slate-400 line-through">
-                                रु. {{ number_format($price, 2) }}
-                            </span>
-                        @endif
 
                     </div>
 
-                    @if ($discount > 0)
-                        <p class="mt-2 text-sm font-medium text-green-600">
-                            You save रु. {{ number_format($price - $finalPrice, 2) }}
-                        </p>
-                    @endif
 
                 </div>
 
