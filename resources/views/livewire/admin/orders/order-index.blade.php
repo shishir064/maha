@@ -1,4 +1,3 @@
-
 <div class="p-6">
 
     {{-- Header --}}
@@ -13,9 +12,7 @@
         </div>
 
         <div class="text-sm text-gray-500">
-            <a
-                href="{{ route('admin.orders.create') }}"
-                wire:navigate
+            <a href="{{ route('admin.orders.create') }}" wire:navigate
                 class="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white shadow-sm hover:bg-indigo-700">
                 Create New Order
             </a>
@@ -30,9 +27,7 @@
                 Filter Orders
             </h2>
 
-            <button
-                wire:click="resetFilters"
-                class="text-sm font-medium text-red-600 hover:text-red-700">
+            <button wire:click="resetFilters" class="text-sm font-medium text-red-600 hover:text-red-700">
                 Reset Filters
             </button>
         </div>
@@ -45,10 +40,7 @@
                     Search
                 </label>
 
-                <input
-                    type="text"
-                    wire:model.live.debounce.400ms="search"
-                    placeholder="Order ID or customer..."
+                <input type="text" wire:model.live.debounce.400ms="search" placeholder="Order ID or customer..."
                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
             </div>
 
@@ -58,8 +50,7 @@
                     Order Status
                 </label>
 
-                <select
-                    wire:model.live="status"
+                <select wire:model.live="status"
                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
 
                     <option value="">All Status</option>
@@ -76,8 +67,7 @@
                     Payment Method
                 </label>
 
-                <select
-                    wire:model.live="paymentMethod"
+                <select wire:model.live="paymentMethod"
                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
 
                     <option value="">All Methods</option>
@@ -94,9 +84,7 @@
                     From Date
                 </label>
 
-                <input
-                    type="date"
-                    wire:model.live="fromDate"
+                <input type="date" wire:model.live="fromDate"
                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
             </div>
 
@@ -106,9 +94,7 @@
                     To Date
                 </label>
 
-                <input
-                    type="date"
-                    wire:model.live="toDate"
+                <input type="date" wire:model.live="toDate"
                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
             </div>
 
@@ -138,8 +124,7 @@
 
                     @forelse ($orders as $order)
 
-                        <tr wire:key="order-{{ $order->order_number }}"
-                            class="transition hover:bg-gray-50">
+                        <tr wire:key="order-{{ $order->order_number }}" class="transition hover:bg-gray-50">
 
                             <td class="px-6 py-4 font-semibold text-gray-800">
                                 #{{ $order->order_number }}
@@ -162,22 +147,31 @@
                             <td class="px-6 py-4 capitalize text-gray-600">
                                 {{ $order->payment_method }}
                             </td>
-
                             <td class="px-6 py-4">
-                                @php
-                                    $statusColors = [
-                                        'pending' => 'bg-yellow-100 text-yellow-700',
-                                        'processing' => 'bg-blue-100 text-blue-700',
-                                        'completed' => 'bg-green-100 text-green-700',
-                                        'cancelled' => 'bg-red-100 text-red-700',
-                                    ];
+                                <div class="relative inline-block">
+                                    <select wire:change="updateStatus({{ $order->id }}, $event.target.value)"
+                                        class="appearance-none rounded-lg border border-slate-300 bg-white py-2 pl-4 pr-10 text-sm text-slate-700 focus:border-indigo-500 focus:ring-indigo-500">
+                                        @foreach ([
+                                                    'pending' => 'Pending',
+                                                    'confirmed' => 'Confirmed',
+                                                    'processing' => 'Processing',
+                                                    'shipped' => 'Shipped',
+                                                    'delivered' => 'Delivered',
+                                                    'cancelled' => 'Cancelled',
+                                                ] as $value => $label)
+                                            <option value="{{ $value }}" @selected($order->status === $value)>
+                                                {{ $label }}
+                                            </option>
+                                        @endforeach
+                                    </select>
 
-                                    $color = $statusColors[$order->status] ?? 'bg-gray-100 text-gray-700';
-                                @endphp
+                                    <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" />
+                                    </svg>
+                                </div>
 
-                                <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $color }}">
-                                    {{ ucfirst($order->status) }}
-                                </span>
                             </td>
 
                             <td class="px-6 py-4 text-gray-600">
@@ -185,9 +179,7 @@
                             </td>
 
                             <td class="px-6 py-4 text-right">
-                                <a
-                                    href="{{ route('admin.orders.show', $order->id) }}"
-                                    
+                                <a href="{{ route('admin.orders.show', $order->id) }}"
                                     class="font-medium text-indigo-600 hover:text-indigo-800">
                                     View Details
                                 </a>

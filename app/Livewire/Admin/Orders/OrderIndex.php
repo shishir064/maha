@@ -53,6 +53,29 @@ class OrderIndex extends Component
 
         $this->resetPage();
     }
+    public function updateStatus($orderId, $status)
+{
+    $allowedStatuses = [
+        'pending',
+        'confirmed',
+        'processing',
+        'shipped',
+        'delivered',
+        'cancelled',
+    ];
+
+    if (! in_array($status, $allowedStatuses, true)) {
+        return;
+    }
+
+    $order = Order::findOrFail($orderId);
+
+    $order->update([
+        'status' => $status,
+    ]);
+
+    session()->flash('success', 'Order status updated successfully!');
+}
 
     public function render()
     {
