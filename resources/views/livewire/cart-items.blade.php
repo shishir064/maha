@@ -173,6 +173,7 @@
                     </p>
 
                     <a href="{{ route('contact') }}"
+                    wire:navigate
                         class="mt-6 flex w-full items-center justify-center rounded-lg bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600">
                         Request a Quote
                     </a>

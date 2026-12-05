@@ -208,22 +208,27 @@
 
                             {{-- Cash on Delivery --}}
                             <label
-                                class="flex cursor-pointer items-center gap-4 rounded-xl border p-4
-            {{ $payment_method === 'cod' ? 'border-indigo-500 bg-indigo-50/50' : 'border-gray-200' }}">
+                                class="flex cursor-pointer items-center justify-between rounded-xl border p-5
+                                {{ $payment_method === 'whatsapp' ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white' }}">
 
-                                <input type="radio" wire:model.live="payment_method" value="cod"
-                                    class="h-4 w-4 text-indigo-600">
+                                <div class="flex items-center gap-4">
 
-                                <div class="flex-1">
-                                    <h3 class="text-sm font-semibold text-gray-900">
-                                        Cash on Delivery
-                                    </h3>
-                                    <p class="mt-1 text-xs text-gray-500">
-                                        Pay when your order arrives.
-                                    </p>
+                                    <input type="radio" wire:model.live="payment_method" value="whatsapp"
+                                        class="h-5 w-5 text-indigo-600">
+
+                                    <div>
+                                        <h3 class="font-semibold text-slate-900">
+                                            WhatsApp Order
+                                        </h3>
+
+                                        <p class="text-sm text-slate-500">
+                                            Confirm your order through WhatsApp.
+                                        </p>
+                                    </div>
+
                                 </div>
 
-                                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                <span class="rounded-full bg-green-100 px-4 py-2 text-sm text-green-700">
                                     Available
                                 </span>
 
@@ -232,7 +237,7 @@
                             {{-- QR Payment --}}
                             <label
                                 class="flex cursor-pointer items-center gap-4 rounded-xl border p-4
-            {{ $payment_method === 'qr' ? 'border-indigo-500 bg-indigo-50/50' : 'border-gray-200' }}">
+                                {{ $payment_method === 'qr' ? 'border-indigo-500 bg-indigo-50/50' : 'border-gray-200' }}">
 
                                 <input type="radio" wire:model.live="payment_method" value="qr"
                                     class="h-4 w-4 text-indigo-600">

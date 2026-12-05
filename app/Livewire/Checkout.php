@@ -23,7 +23,7 @@ class Checkout extends Component
     public $province;
     public $postal_code;
 
-    public $payment_method = 'cod';
+    public $payment_method = 'whatsapp';
     public $notes;
 
     public $items;
@@ -97,7 +97,7 @@ class Checkout extends Component
             'city' => 'required|string|max:100',
             'province' => 'required|string|max:100',
             'postal_code' => 'nullable|string|max:20',
-            'payment_method' => 'required|in:cod',
+            'payment_method' => 'required|in:whatsapp',
             'notes' => 'nullable|string|max:1000',
         ];
     }
@@ -227,6 +227,46 @@ public function placeOrder(CartService $cartService)
     // Clear cart only after successful order creation.
     $cartService->clear();
 
+    // Redirect to WhatsApp if WhatsApp payment is selected.
+    if ($validated['payment_method'] === 'whatsapp') {
+
+        $order->load('items.product');
+
+        $phone = '9779844808877'; // Your WhatsApp business number
+
+        $message = "Hello Mahasasto Shop!\n\n";
+        $message .= "I want to confirm my order.\n\n";
+
+        $message .= "Order Number: {$order->order_number}\n";
+        $message .= "Customer: {$order->customer_name}\n";
+        $message .= "Phone: {$order->phone}\n\n";
+
+        $message .= "ORDER DETAILS:\n";
+
+        foreach ($order->items as $item) {
+
+            $productName = $item->product->name ?? 'Product';
+
+            $message .= "{$productName}\n";
+            $message .= "Quantity: {$item->quantity}\n";
+            $message .= "Price: Rs. {$item->subtotal}\n\n";
+        }
+
+        $message .= "Delivery Address:\n";
+        $message .= "{$order->delivery_address}, {$order->city}\n";
+        $message .= "{$order->province}\n\n";
+
+        $message .= "Total Amount: Rs. {$order->grand_total}\n\n";
+
+        $message .= "Please confirm my order. Thank you!";
+
+        $whatsappUrl = "https://wa.me/{$phone}?text="
+            . urlencode($message);
+
+        return redirect()->away($whatsappUrl);
+    }
+
+    // Normal redirect for other payment methods.
     session()->flash(
         'success',
         'Your order has been placed successfully! Order Number: '
